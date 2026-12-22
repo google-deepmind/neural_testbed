@@ -171,14 +171,14 @@ class TestbedGPRegression(testbed_base.TestbedProblem):
     batched_sampler = jax.jit(jax.vmap(enn_sampler, in_axes=[None, 0]))
     enn_keys = jax.random.split(self.key, self.num_enn_samples)
     enn_samples = batched_sampler(x_test, enn_keys)
-    enn_samples = enn_samples[:, :, 0]
+    enn_samples = enn_samples[:, :, 0]  # pyrefly: ignore[bad-index]
     chex.assert_shape(enn_samples, [self.num_enn_samples, num_test])
     enn_mean = jnp.mean(enn_samples, axis=0)
     enn_std = jnp.std(enn_samples, axis=0) + self.std_ridge
 
     # Compute the KL divergence between this and reference posterior
     batched_kl = jax.jit(jax.vmap(_kl_gaussian))
-    kl_estimates = batched_kl(posterior_mean, posterior_std, enn_mean, enn_std)
+    kl_estimates = batched_kl(posterior_mean, posterior_std, enn_mean, enn_std)  # pyrefly: ignore[bad-argument-type]
     chex.assert_shape(kl_estimates, [num_test])
     kl_estimate = jnp.mean(kl_estimates)
     return testbed_base.ENNQuality(kl_estimate)  # pyrefly: ignore[bad-argument-type]

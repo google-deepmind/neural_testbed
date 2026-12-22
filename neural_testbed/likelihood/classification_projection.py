@@ -125,7 +125,7 @@ class CategoricalClusterKL(likelihood_base.SampleBasedKL):
       """Estimates the KL for one realization of the data."""
       data, true_ll = test_data_fn(key)
       logits = get_logits(data.x)
-      return true_ll - joint_ll_calculator(logits, data.y)
+      return true_ll - joint_ll_calculator(logits, data.y)  # pyrefly: ignore[bad-return]
 
     kl_keys = jax.random.split(kl_key, self.num_test_seeds)
     try:
@@ -268,7 +268,7 @@ class RandomProjection(ClusterAlg):
             projections, single_f).astype(jnp.float32)
         chex.assert_shape(valid_masks, [num_enn_samples])
 
-        numerator = jnp.sum(valid_masks * probs_correct[:, t])
+        numerator = jnp.sum(valid_masks * probs_correct[:, t])  # pyrefly: ignore[bad-index]
         denominator = jnp.sum(valid_masks)
         return (numerator + 1e-6) / (denominator + 1e-6)
 

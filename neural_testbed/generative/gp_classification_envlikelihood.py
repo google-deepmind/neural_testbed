@@ -85,7 +85,7 @@ class GPClassificationEnvLikelihood(likelihood.GenerativeDataSampler):
     train_probs = self._probabilities[:num_train]  # pyrefly: ignore[bad-index]
     train_keys = jax.random.split(next(rng), num_train)
     batched_sample = jax.jit(jax.vmap(sample_output))
-    y_train = batched_sample(train_probs, train_keys)[:, None]
+    y_train = batched_sample(train_probs, train_keys)[:, None]  # pyrefly: ignore[bad-index]
     self._train_data = testbed_base.Data(x=self._x_train, y=y_train)
 
     self._test_probs = self._probabilities[num_train:]  # pyrefly: ignore[bad-index]
